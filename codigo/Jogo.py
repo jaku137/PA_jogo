@@ -1,10 +1,8 @@
 import pygame
+from codigo.Bluebirdgame import Bluebirdgame
 from codigo.Menu import Menu
 import pygame.sprite
-
-
-janela_alt = 576
-janela_larg = 324
+from codigo.constantes import opcao_menu, janela_larg, janela_alt
 
 
 class Jogo:
@@ -15,5 +13,15 @@ class Jogo:
     def run(self):
         while True:
             menu = Menu(self.janela)
-            menu.run()
-            pass
+            opcao_escolhida = menu.run()
+
+            if opcao_escolhida == opcao_menu[0]:
+                pontos = [0]
+                bluebirdgame = Bluebirdgame(self.janela, 'bbg', opcao_escolhida)
+                bbg_retorno = bluebirdgame.run()
+
+            elif opcao_escolhida == 'Exit':
+                pygame.quit()
+                quit()
+            else:
+                pygame.quit()
